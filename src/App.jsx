@@ -5,6 +5,7 @@ import PaymentsList from "./pages/Payments/PaymentsList";
 import MerchantList from "./pages/Merchants/MerchantList";
 import MerchantDetail from "./pages/Merchants/MerchantDetail";
 import SalesAnalytics from "./pages/Sales/SalesAnalytics";
+import Settings from "./pages/Settings/Settings";
 
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
                 <Route path="/merchants" element={<MerchantList />} />
                 <Route path="/merchants/:mchtCode" element={<MerchantDetail />} />
                 <Route path="/sales" element={<SalesAnalytics />} />
+                <Route path="/settings" element={<Settings />} />
             </Routes>
           </Layout>
         </BrowserRouter>

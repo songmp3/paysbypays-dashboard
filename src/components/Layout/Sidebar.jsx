@@ -9,21 +9,43 @@ const removeJamo = (str) => str.replace(/[ㄱ-ㅎㅏ-ㅣ]/g, "");
 function Sidebar() {
   const location = useLocation();
   const [searchTerm, setSearchTerm] = useState("");
+  const [openGroups, setOpenGroups] = useState({
+    payment: true,
+    merchant: true,
+    admin: true,
+  });
+    const toggleGroup = (key) => {
+    setOpenGroups((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
+  };
 
-  const menu = [
-    {
-      title: "결제 관리",
-      items: [
-        { label: "대시보드", path: "/", icon: "bi-speedometer2" },
-        { label: "거래 내역 리스트", path: "/payments", icon: "bi-card-list" },
-        { label: "매출 분석", path: "/sales", icon: "bi-graph-up-arrow" },
-      ],
-    },
-    {
-      title: "가맹점 관리",
-      items: [{ label: "가맹점 목록", path: "/merchants", icon: "bi-shop" }],
-    },
-  ];
+    const menu = [
+        {
+        key: "payment",
+        title: "결제 관리",
+        items: [
+            { label: "대시보드", path: "/", icon: "bi-speedometer2" },
+            { label: "거래 내역 리스트", path: "/payments", icon: "bi-card-list" },
+            { label: "매출 분석", path: "/sales", icon: "bi-graph-up-arrow" },
+        ],
+        },
+        {
+        key: "merchant",
+        title: "가맹점 관리",
+        items: [
+            { label: "가맹점 목록", path: "/merchants", icon: "bi-shop" }
+        ],
+        },
+        {
+        key: "admin",
+        title: "관리자",
+        items: [
+            { label: "환경 설정", path: "/settings", icon: "bi-gear" }
+        ],
+        }
+    ];
 
   const normalize = (str) =>
     removeJamo(str).replace(/\s+/g, "").toLowerCase();
@@ -34,7 +56,7 @@ function Sidebar() {
     .map((group) => {
       const items = group.items.filter((item) => {
         const label = normalize(item.label);
-        return label.includes(keyword); // 핵심
+        return label.includes(keyword);
       });
       return { ...group, items };
     })
@@ -53,22 +75,36 @@ function Sidebar() {
         />
       </div>
 
-      {filteredMenu.map((group, gi) => (
-        <ul key={gi} className="sidebar-menu">
-          <li className="menu-group-title">{group.title}</li>
+      {filteredMenu.map((group) => (
+        <ul key={group.key} className="sidebar-menu">
+          {/* 🔽 카테고리 헤더 + 접기 버튼 */}
+          <li
+            className="menu-group-title clickable"
+            onClick={() => toggleGroup(group.key)}
+          >
+            {group.title}
+            <i
+              className={`bi ${
+                openGroups[group.key] ? "bi-chevron-up" : "bi-chevron-down"
+              }`}
+              style={{ float: "right" }}
+            ></i>
+          </li>
 
-          {group.items.map((item, ii) => {
-            const active = location.pathname === item.path;
+          {/* 메뉴 아이템 */}
+          {openGroups[group.key] &&
+            group.items.map((item, ii) => {
+              const active = location.pathname === item.path;
 
-            return (
-              <li key={ii} className={`sidebar-item ${active ? "active" : ""}`}>
-                <Link to={item.path}>
-                  <i className={`bi ${item.icon}`}></i>
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            );
-          })}
+              return (
+                <li key={ii} className={`sidebar-item ${active ? "active" : ""}`}>
+                  <Link to={item.path}>
+                    <i className={`bi ${item.icon}`}></i>
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              );
+            })}
         </ul>
       ))}
     </div>
