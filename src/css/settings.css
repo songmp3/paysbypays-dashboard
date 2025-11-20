@@ -43,7 +43,6 @@
   border: 1px solid #ccc;
 }
 
-/* 버튼 */
 .settings-btn {
   margin-top: 10px;
   padding: 10px 12px;
@@ -57,22 +56,21 @@
 }
 
 .settings-card .settings-btn {
-  margin-top: 12px;   /* 텍스트와의 간격 */
-  margin-right: 10px; /* 버튼끼리 좌우 간격 */
+  margin-top: 12px;  
+  margin-right: 10px;
 }
 
 .settings-card:last-child .settings-btn {
   margin-bottom: 8px;
 }
 
-/* 버튼 그룹 가운데 정렬 */
 .settings-btn-wrap {
   display: flex;
   justify-content: center;
-  gap: 16px;   /* 버튼 사이 간격 */
+  gap: 16px;  
   margin-top: 10px;
 }
-/* 토글 스위치 */
+
 .switch {
   position: relative;
   display: inline-block;
@@ -115,9 +113,9 @@ input:checked + .slider:before {
 
 .toast {
   position: fixed;
-  bottom: 40px;       /* 화면 아래에서 40px 위 */
-  left: 50%;          /* 화면 가로 중앙 */
-  transform: translateX(-50%); /* 가운데 정렬 */
+  bottom: 40px;       
+  left: 50%;      
+  transform: translateX(-50%); 
   background: #7896ff;
   color: white;
   padding: 14px 22px;
@@ -129,7 +127,6 @@ input:checked + .slider:before {
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-/* 나타날 때 */
 .toast.show {
   opacity: 3;
   transform: translateX(-50%) translateY(-5px);

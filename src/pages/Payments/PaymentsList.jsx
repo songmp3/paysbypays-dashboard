@@ -43,10 +43,14 @@ export default function PaymentsList() {
 
     if (searchText.trim() !== "") {
         const keyword = searchText.toLowerCase();
-        list = list.filter(
-        p =>
+
+        list = list.filter(p =>
             p.mchtCode.toLowerCase().includes(keyword) ||
-            p.mchtName?.toLowerCase().includes(keyword)
+            p.mchtName?.toLowerCase().includes(keyword) ||
+            p.payType?.toLowerCase().includes(keyword) ||     
+            p.currency?.toLowerCase().includes(keyword) ||  
+            String(p.amount).includes(keyword) ||             
+            p.status.toLowerCase().includes(keyword)        
         );
     }
 
@@ -202,11 +206,19 @@ export default function PaymentsList() {
                 </div>
 
                     <input
-                    type="text"
-                    className="payments-filter__input"
-                    placeholder="코드 또는 이름 검색..."
-                    value={searchText}
-                    onChange={(e) => setSearchText(e.target.value)}
+                        type="text"
+                        className="payments-filter__input"
+                        placeholder="코드 또는 이름 검색..."
+                        value={searchText}
+                        onChange={(e) => {
+                            setSearchText(e.target.value);
+                            applyFilters();
+                        }}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                                setTimeout(() => applyFilters(), 0);
+                            }
+                        }}
                     />
                     <button
                     className="payments-filter__btn payments-filter__btn--search"

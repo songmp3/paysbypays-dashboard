@@ -5,7 +5,6 @@ import "../../css/merchantList.css"
 export default function Settings() {
   const [darkMode, setDarkMode] = useState(false);
 
-  // 커스텀 셀렉트
   const [radius, setRadius] = useState("보통");
   const [fontSize, setFontSize] = useState("보통");
 
@@ -27,7 +26,6 @@ export default function Settings() {
     <div className="settings-container">
       <h2 className="settings-title">설정 (Settings)</h2>
 
-      {/* --- 프로필 --- */}
       <div className="settings-card">
         <h3>프로필 정보</h3>
 
@@ -46,11 +44,9 @@ export default function Settings() {
         <button className="settings-btn profile-edit-btn">정보 수정</button>
       </div>
 
-      {/* --- UI 설정 --- */}
       <div className="settings-card">
         <h3>UI / 테마 설정</h3>
 
-        {/* 다크 모드 */}
         <div className="settings-item">
           <span>다크 모드</span>
           <label className="switch">
@@ -63,7 +59,6 @@ export default function Settings() {
           </label>
         </div>
 
-        {/* 카드 둥근 정도 – 커스텀 셀렉트 */}
         <div className="settings-item">
           <span>카드 둥근 정도</span>
 
@@ -97,7 +92,6 @@ export default function Settings() {
           </div>
         </div>
 
-        {/* 글꼴 크기 – 커스텀 셀렉트 */}
         <div className="settings-item">
           <span>글꼴 크기</span>
 
@@ -173,7 +167,6 @@ export default function Settings() {
         </div>
       </div>
 
-      {/* --- 데이터 관리 --- */}
       <div className="settings-card">
         <h3>데이터 관리</h3>
 
@@ -192,7 +185,6 @@ export default function Settings() {
         </button>
       </div>
 
-      {/* --- 서비스 정보 --- */}
       <div className="settings-card">
         <h3>서비스 정보</h3>
         <p>버전: 1.0.0</p>
