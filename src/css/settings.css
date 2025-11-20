@@ -131,3 +131,18 @@ input:checked + .slider:before {
   opacity: 3;
   transform: translateX(-50%) translateY(-5px);
 }
+
+body.dark {
+  background-color: #1f1f1f;
+  color: #fff;
+}
+
+body.dark .settings-card {
+  background: #2a2a2a;
+  border-color: #3a3a3a;
+}
+
+body.dark .settings-btn {
+  background: #4d4dff;
+  color: white;
+}

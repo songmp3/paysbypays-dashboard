@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "../../css/settings.css";
 import "../../css/merchantList.css"
+import { useEffect } from "react";
 
 export default function Settings() {
   const [darkMode, setDarkMode] = useState(false);
@@ -22,7 +23,23 @@ export default function Settings() {
     setTimeout(() => setToast(""), 2000);
   };
 
-  return (
+    useEffect(() => {
+    const saved = localStorage.getItem("dark");
+    if (saved === "true") setDarkMode(true);
+    }, []);
+
+    useEffect(() => {
+    localStorage.setItem("dark", darkMode);
+    }, [darkMode]);
+
+    useEffect(() => {
+    if (darkMode) {
+        document.body.classList.add("dark");
+    } else {
+        document.body.classList.remove("dark");
+    }
+    }, [darkMode]);
+    return (
     <div className="settings-container">
       <h2 className="settings-title">설정 (Settings)</h2>
 
@@ -51,9 +68,9 @@ export default function Settings() {
           <span>다크 모드</span>
           <label className="switch">
             <input
-              type="checkbox"
-              checked={darkMode}
-              onChange={() => setDarkMode(!darkMode)}
+            type="checkbox"
+            checked={darkMode}
+            onChange={() => setDarkMode(!darkMode)}
             />
             <span className="slider round"></span>
           </label>
