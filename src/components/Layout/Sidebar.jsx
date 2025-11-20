@@ -27,7 +27,7 @@ function Sidebar() {
         title: "결제 관리",
         items: [
             { label: "대시보드", path: "/", icon: "bi-speedometer2" },
-            { label: "거래 내역 리스트", path: "/payments", icon: "bi-card-list" },
+            { label: "거래 내역", path: "/payments", icon: "bi-card-list" },
             { label: "매출 분석", path: "/sales", icon: "bi-graph-up-arrow" },
         ],
         },
