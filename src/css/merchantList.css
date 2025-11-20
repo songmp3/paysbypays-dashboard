@@ -1,0 +1,242 @@
+.merchant-container {
+  padding: 24px;
+  font-family: "Inter", sans-serif;
+}
+
+.main-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.summary-cards {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  flex: 1;
+  max-width: 220px;       
+  min-width: 180px;       
+  padding: 14px 16px;    
+  border-radius: 12px;
+  background: #f7f9fc;
+  border: 1px solid #e5e7eb;
+  text-align: center;
+  font-size: 16px;      
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.summary-card.small {
+  font-size: 14px;       
+  padding: 10px 12px;
+}
+
+.card-total {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  color: #000000 !important;
+}
+
+.card-active {
+  background: #d1fae5;
+  border: 1px solid #34d399;
+  color: #065f46;
+  color: #000000 !important;
+}
+
+.card-inactive {
+  background: #fef9c3;
+  border: 1px solid #facc15;
+  color: #854d0e;
+  color: #000000 !important;
+}
+
+.card-ready {
+  background: #e0f2fe;
+  border: 1px solid #38bdf8;
+  color: #075985;
+  color: #000000 !important;
+}
+
+.card-closed {
+  background: #fee2e2;
+  border: 1px solid #f87171;
+  color: #7f1d1d;
+  color: #000000 !important;
+}
+
+.filter-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.search-input,
+.status-select {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+.search-input {
+  width: 240px;
+}
+
+.merchant-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+.merchant-table thead {
+  background: #f3f4f6;
+}
+
+.merchant-table th,
+.merchant-table td {
+  padding: 14px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.merchant-table th:nth-child(1),
+.merchant-table td:nth-child(1) {
+  min-width: 150px; 
+}
+
+.merchant-table th:nth-child(2),
+.merchant-table td:nth-child(2) {
+  min-width: 220px; 
+}
+
+.merchant-table th:nth-child(3),
+.merchant-table td:nth-child(3) {
+  min-width: 120px; 
+}
+
+.merchant-table th:nth-child(4),
+.merchant-table td:nth-child(4) {
+  min-width: 120px; 
+}
+
+.merchant-table th:nth-child(5),
+.merchant-table td:nth-child(5),
+.merchant-table th:nth-child(6),
+.merchant-table td:nth-child(6) {
+  min-width: 160px; 
+}
+
+
+.table-row:hover {
+  background: #f9fafb;
+  cursor: pointer;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 12px;
+  display: inline-block;
+  min-width: 80px;
+}
+
+.active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.ready {
+  background: #bfdbfe;
+  color: #1e3a8a;
+}
+
+.inactive {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.closed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pagination button {
+  padding: 8px 14px;
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pagination button:hover {
+  background: #f3f4f6;
+}
+
+.custom-select {
+  position: relative;
+  width: 150px;
+  font-size: 14px;
+}
+
+.custom-select-trigger {
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  color: #111;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.custom-options {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.custom-option {
+  padding: 10px 12px;
+  cursor: pointer;
+  color: #333;
+}
+
+.custom-option:hover {
+  background: #f3f4f6;
+}
+
+.custom-option.selected {
+  background: #e5e7eb;
+  font-weight: 600;
+}
+
+.arrow {
+  font-size: 12px;
+  color: #666;
+}
